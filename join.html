@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>云科机救 · 连接这台电脑</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#E4F3F2}
+body{
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#21414A;
+  min-height:100vh;background:#E7F4F3;
+  padding:16px;box-sizing:border-box;
+}
+.wrap{width:100%;max-width:430px;margin:0 auto}
+.brand{display:flex;align-items:center;margin:16px 0 24px}
+.brand .lg{width:48px;height:48px;border-radius:12px;background:#fff;display:flex;
+  align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(9,66,74,.16)}
+.brand .lg img{width:38px;height:38px;object-fit:contain}
+.brand .nm{margin-left:12px}
+.brand .nm b{display:block;font-size:20px;color:#0A4A52;letter-spacing:1px}
+.brand .nm span{display:block;font-size:13px;color:#46656E;margin-top:4px}
+.card{background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.72));
+  border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:24px;
+  box-shadow:0 18px 42px rgba(9,66,74,.14),inset 0 1px 0 #fff}
+h1{font-size:26px;font-weight:700;color:#07323E;letter-spacing:1px}
+.tip{font-size:15px;color:#46656E;line-height:1.7;margin-top:8px}
+.inp{display:block;margin:24px 0 16px}
+.inp input{
+  display:block;width:100%;min-width:0;height:64px;border-radius:16px;border:2px solid rgba(45,190,175,.4);
+  background:#fff;font-size:32px;font-weight:700;letter-spacing:12px;text-align:center;
+  color:#0B8478;font-family:Consolas,monospace;outline:none;padding:0 0 0 12px;box-sizing:border-box}
+.inp input:focus{border-color:#0B8478}
+.btn{display:block;width:100%;height:56px;border:0;border-radius:16px;cursor:pointer;
+  font-size:20px;font-weight:700;letter-spacing:2px;color:#fff;
+  background:linear-gradient(120deg,#45D6BF,#2BB4C6 52%,#1A93C0);
+  box-shadow:0 16px 32px rgba(28,158,170,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{margin-top:16px;font-size:15px;line-height:1.7;color:#46656E;min-height:26px}
+.msg.bad{color:#96601A;font-weight:700}
+.msg.ok{color:#0B8478;font-weight:700}
+.note{margin-top:24px;background:rgba(11,132,120,.08);border:1px solid rgba(11,132,120,.18);
+  border-radius:16px;padding:16px;font-size:13px;line-height:1.72;color:#3E5C64}
+.note b{color:#0B8478}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="lg"><img src="logo.png" alt="云科机救"></div>
+    <div class="nm"><b>云科机救</b><span>手机这头</span></div>
+  </div>
+
+  <div class="card">
+    <h1>连接这台电脑</h1>
+    <div class="tip">电脑上会显示 6 个数字，打在这里就行。</div>
+
+    <div class="inp"><input id="code" inputmode="numeric" maxlength="6" placeholder="------" autocomplete="off"></div>
+    <button class="btn" id="go" disabled>连 接</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="note">
+    <b>数字是电脑上显示的，不是手机上显示的。</b><br>
+    手机和电脑要连同一个 WiFi。<br>
+    连上以后，电脑那边点一次「允许」才算接通。
+  </div>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('code');
+  var btn = document.getElementById('go');
+  var msg = document.getElementById('msg');
+  var code = null, timer = null;
+
+  input.addEventListener('input', function () {
+    input.value = input.value.replace(/\D/g, '').slice(0, 6);
+    btn.disabled = input.value.length !== 6;
+  });
+
+  function say(text, cls) {
+    msg.textContent = text;
+    msg.className = 'msg' + (cls ? ' ' + cls : '');
+  }
+
+  function post(url, body) {
+    return fetch(url, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json(); });
+  }
+
+  btn.addEventListener('click', function () {
+    code = input.value;
+    btn.disabled = true;
+    say('正在把这 6 个数字送过去…');
+    post('/api/pair/join', { code: code }).then(function (d) {
+      if (!d.ok) {
+        say(d.why || '这个数字不对，看看电脑上是不是换了新的', 'bad');
+        btn.disabled = false;
+        return;
+      }
+      say('已经送到，等电脑那边点「允许」…');
+      poll();
+    }).catch(function () {
+      say('连不上服务，确认电脑那头开着程序', 'bad');
+      btn.disabled = false;
+    });
+  });
+
+  function poll() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      fetch('/api/pair/status?code=' + code).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.state === 'allowed') {
+          clearInterval(timer);
+          say('已连接，正在进入…', 'ok');
+          setTimeout(function () { location.href = '/pm/01'; }, 900);
+        } else if (d.state === 'denied') {
+          clearInterval(timer);
+          say('电脑那边拒绝了这次连接', 'bad');
+          btn.disabled = false;
+        } else if (d.state === 'expired' || d.state === 'gone') {
+          clearInterval(timer);
+          say('数字过期了，让电脑上重新生成一个', 'bad');
+          btn.disabled = false;
+        }
+      }).catch(function () {});
+    }, 1200);
+  }
+})();
+</script>
+</body>
+</html>

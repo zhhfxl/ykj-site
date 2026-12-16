@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html><html><head><meta charset="utf-8"><style>* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #E4F3F2; }
+body {
+  font-family: "Microsoft YaHei","微软雅黑",sans-serif; color: #21414A; min-height: auto;
+  -webkit-font-smoothing: antialiased; background: #E7F4F3;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2;
+  background-image:
+    linear-gradient(rgba(11,72,79,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11,72,79,.05) 1px, transparent 1px),
+    url("bg.png");
+  background-size: 28px 28px, 28px 28px, cover;
+  background-position: 0 0, 0 0, center top;
+  background-repeat: repeat, repeat, no-repeat;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(760px 460px at 88% 4%, rgba(53,200,188,.26), rgba(53,200,188,0) 70%),
+    radial-gradient(680px 520px at 6% 92%, rgba(26,147,192,.16), rgba(26,147,192,0) 72%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.22) 62%, rgba(255,255,255,.34));
+}
+.glass {
+  background: linear-gradient(155deg, rgba(255,255,255,.78), rgba(255,255,255,.58));
+  border: 1px solid rgba(255,255,255,.92);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 18px 42px rgba(9,66,74,.14), 0 2px 6px rgba(9,66,74,.07), inset 0 1px 0 #fff;
+}
+.logobox { background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 16px rgba(9,66,74,.16), inset 0 0 0 1px rgba(9,66,74,.05); }
+.btn-main {
+  display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; letter-spacing: .6px;
+  background: linear-gradient(120deg, #45D6BF 0%, #2BB4C6 52%, #1A93C0 100%);
+  box-shadow: 0 16px 32px rgba(28,158,170,.44), 0 2px 6px rgba(9,66,74,.18), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-soft {
+  display: inline-flex; align-items: center; justify-content: center; color: #0F756C; font-weight: 700;
+  background: rgba(255,255,255,.92); border: 1px solid rgba(45,190,175,.52);
+  box-shadow: 0 10px 22px rgba(9,66,74,.14), inset 0 1px 0 #fff;
+}
+.side {
+  width: 280px; flex: none; align-self: stretch; border-radius: 16px; padding: 16px 16px 16px;
+  background: linear-gradient(168deg, #38CCBB 0%, #2AB2C6 46%, #1A8CBF 100%);
+  box-shadow: 0 22px 46px rgba(15,110,130,.34), inset 0 1px 0 rgba(255,255,255,.40), inset 0 0 0 1px rgba(255,255,255,.16);
+  display: flex; flex-direction: column; position: relative; overflow: hidden;
+}
+.side::after { content: ""; position: absolute; left: -60px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.20), rgba(255,255,255,0) 68%); }
+.side .nav { position: relative; z-index: 1; }
+.side .it { height: 46px; display: flex; align-items: center; padding: 0 16px; border-radius: 12px;
+  font-size: 14px; color: rgba(255,255,255,.90); letter-spacing: .4px; margin-bottom: 8px; }
+.side .it .no { width: 24px; font-size: 14px; font-family: Consolas, monospace; color: rgba(255,255,255,.62); letter-spacing: 1px; }
+.side .it.on { background: rgba(255,255,255,.94); color: #0A4A52; font-weight: 700;
+  box-shadow: 0 10px 22px rgba(9,80,90,.22), inset 0 1px 0 #fff; }
+.side .it.on .no { color: #0B8478; }
+.side .state { margin-top: auto; position: relative; z-index: 1; border-radius: 12px; padding: 16px 16px;
+  background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.side .state .r1 { display: flex; align-items: center; font-size: 14px; color: #fff; font-weight: 700; }
+.side .state .r1 i { width: 8px; height: 8px; border-radius: 50%; background: #FFC46B; margin-right: 8px;
+  box-shadow: 0 0 0 4px rgba(255,196,107,.24); }
+.side .state .r2 { font-size: 14px; color: rgba(255,255,255,.82); margin-top: 8px; letter-spacing: .3px; }
+.main { flex: 1; min-width: 0; padding-top: 8px; }
+.crumb { display: flex; align-items: center; height: 34px; font-size: 14px; color: #46656E; letter-spacing: .3px; }
+.crumb b { color: #0F756C; font-weight: 700; }
+.crumb .sp { margin: 0 8px; color: #5F7A82; }
+.phead { display: flex; align-items: center; margin: 8px 0 16px; }
+.phead .ib { width: 58px; height: 58px; border-radius: 16px; flex: none; margin-right: 16px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, rgba(69,214,191,.34), rgba(43,180,198,.18)); box-shadow: inset 0 0 0 1px rgba(58,200,186,.34), 0 10px 22px rgba(9,120,130,.14); }
+.phead .ib svg { width: 30px; height: 30px; }
+.phead h1 { font-size: 32px; font-weight: 700; color: #07323E; letter-spacing: 1.4px; line-height: 1.15; }
+.phead p { font-size: 14px; color: #46656E; margin-top: 8px; letter-spacing: .3px; }
+.phead .grp { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.phead .pill { display: flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 16px; font-size: 14px;
+  background: rgba(255,255,255,.82); border: 1px solid rgba(11,72,79,.10); color: #46656E; box-shadow: 0 8px 18px rgba(9,66,74,.10); }
+.phead .pill.on { color: #0B8478; border-color: rgba(45,190,175,.45); font-weight: 700; }
+.phead .btn-soft { height: 38px; padding: 0 16px; border-radius: 16px; font-size: 14px; }
+.items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.item { border-radius: 16px; padding: 16px 16px; display: flex; align-items: center;
+  border-color: rgba(69,214,191,.34) !important;
+  background: linear-gradient(158deg, rgba(255,255,255,.88), rgba(230,249,247,.68)) !important; }
+.item .no { width: 34px; font-size: 14px; font-family: Consolas, monospace; color: #0B8478; letter-spacing: 1px; flex: none; }
+.item b { font-size: 18px; color: #0A3642; letter-spacing: .5px; font-weight: 700; }
+.item .go { margin-left: auto; height: 34px; padding: 0 16px; border-radius: 16px; font-size: 14px; display: inline-flex; align-items: center;
+  color: #0F756C; font-weight: 700; background: rgba(255,255,255,.95); border: 1px solid rgba(45,190,175,.55);
+  box-shadow: 0 9px 18px rgba(9,120,130,.14), inset 0 1px 0 #fff; }
+.tip { margin-top: 16px; border-radius: 16px; padding: 16px 16px; font-size: 14px; color: #4F727C; line-height: 1.8;
+  background: rgba(255,255,255,.62); border: 1px solid rgba(69,214,191,.28); }
+.tip b { color: #0F756C; }
+.foot { margin-top: 16px; height: 52px; border-radius: 16px; display: flex; align-items: center; padding: 0 24px;
+  font-size: 14px; color: #46656E; letter-spacing: .3px; }
+.foot .r { margin-left: auto; font-size: 14px; color: #4F6E77; }
+/* 空态 */
+.empty { border-radius: 16px; padding: 32px 32px 32px; text-align: center; }
+.empty .ic { width: 88px; height: 88px; border-radius: 16px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(150deg, rgba(69,214,191,.24), rgba(43,180,198,.14)); box-shadow: inset 0 0 0 1px rgba(58,200,186,.28); }
+.empty .ic svg { width: 42px; height: 42px; }
+.empty h3 { font-size: 24px; color: #0A3642; letter-spacing: .8px; }
+.empty p { font-size: 14px; color: #46656E; margin-top: 16px; line-height: 1.7; }
+.empty .btns { margin-top: 24px; display: flex; justify-content: center; gap: 16px; }
+.empty .btns .btn-soft, .empty .btns .btn-main { height: 44px; padding: 0 24px; border-radius: 16px; font-size: 14px; }
+/* 连接页三步 */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.step { border-radius: 16px; padding: 16px 16px; background: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px rgba(11,72,79,.07); }
+.step .n { font-size: 14px; color: #4F6E77; font-family: Consolas, monospace; letter-spacing: 1.2px; }
+.step b { display: block; font-size: 18px; color: #0A3642; margin-top: 8px; letter-spacing: .5px; }
+.step span { display: block; font-size: 14px; color: #46656E; margin-top: 8px; line-height: 1.6; }
+.step.on { background: rgba(255,255,255,.9); box-shadow: inset 0 0 0 1px rgba(45,190,175,.5), 0 10px 22px rgba(9,120,130,.12); }
+.step.on b { color: #0F756C; }body { width: 1400px; padding: 40px; min-height: 0; }
+.shell { display: flex; gap: 24px; align-items: stretch; }
+/* 二级页：左栏紧凑一档，避免主区短的页留出大片空 */
+.side { padding: 16px 16px 16px; }
+.side .it { height: 37px; font-size: 14px; margin-bottom: 8px; }
+.side .it .no { width: 22px; font-size: 14px; }
+.side .state { padding: 8px 16px; }
+.side .state .r1 { font-size: 14px; }
+.side .state .r2 { font-size: 14px; margin-top: 8px; }
+.main { display: flex; flex-direction: column; }
+.items { flex: none; }
+.foot { margin-top: 24px; }
+.item { height: 96px; padding: 0 16px; }
+:focus-visible{outline:2px solid #0B8478;outline-offset:2px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #0B8478;outline-offset:2px}
+/* ===== 品牌顶栏 v1（2026-12-15 定版 · 按 C1 档归整：圆角 16 / 状态标 16px / 右距 48）===== */
+.topbar{height:190px;display:flex;align-items:center;padding:0 40px;border-radius:16px;
+  margin:0 0 24px;position:relative;
+  background:linear-gradient(168deg,#38CCBB 0%,#2AB2C6 46%,#1A8CBF 100%);
+  box-shadow:0 22px 46px rgba(15,110,130,.34),inset 0 1px 0 rgba(255,255,255,.40),inset 0 0 0 1px rgba(255,255,255,.16)}
+.tb-logo{width:140px;height:140px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(9,66,74,.20),inset 0 0 0 1px rgba(9,66,74,.05)}
+.tb-logo img{height:118px}
+.tb-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:1;
+  font-size:64px;font-weight:800;letter-spacing:2px;color:#fff;white-space:nowrap;
+  text-shadow:0 3px 12px rgba(8,60,72,.22)}
+.tb-pill{position:absolute;right:48px;top:50%;transform:translateY(-50%);
+  height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:16px;
+  color:#8A5A14;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
+.mhead .live{display:none}
+
+</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">远程未连接</span></div><div class="shell">
+<div class="side"><div class="nav">
+<div class="it"><span class="no">01</span>电脑清理</div>
+<div class="it"><span class="no">02</span>优化加速</div>
+<div class="it"><span class="no">03</span>系统修复</div>
+<div class="it"><span class="no">04</span>弹窗拦截</div>
+<div class="it"><span class="no">05</span>软件优化</div>
+<div class="it"><span class="no">06</span>硬件检测</div>
+<div class="it on"><span class="no">07</span>驱动管理</div>
+<div class="it"><span class="no">08</span>网络修复</div>
+<div class="it"><span class="no">09</span>数据恢复</div>
+<div class="it"><span class="no">10</span>系统重装</div>
+<div class="it"><span class="no">11</span>游戏优化</div>
+<div class="it"><span class="no">12</span>操作记录</div>
+</div><div class="state"><div class="r1"><i></i>远程未连接</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
+<div class="main">
+<div class="crumb">功能总览<span class="sp">›</span><b>驱动管理</b></div>
+<div class="phead"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M96 0C78.3 0 64 14.3 64 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 32c0 77.4 55 142 128 156.8l0 67.2c0 17.7 14.3 32 32 32s32-14.3 32-32l0-67.2C297 398 352 333.4 352 256l0-32c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 160z"/></svg></div><div><h1>驱动管理</h1><p>没声音、花屏、设备打感叹号</p></div><div class="grp"><span class="pill">未使用</span><span class="btn-soft">返回总览</span></div></div>
+<div class="items">
+<div class="item glass"><span class="no">7.1</span><b>驱动检测</b><span class="go">执行</span></div>
+<div class="item glass"><span class="no">7.2</span><b>驱动备份</b><span class="go">执行</span></div>
+<div class="item glass"><span class="no">7.3</span><b>驱动还原</b><span class="go">执行</span></div>
+<div class="item glass"><span class="no">7.4</span><b>驱动清理</b><span class="go">执行</span></div>
+<div class="item glass"><span class="no">7.5</span><b>驱动更新</b><span class="go">执行</span></div>
+</div>
+<div class="tip">这一页只放「驱动管理」下的 5 项，一项一个入口。<b>点「执行」先进确认页</b>，看清楚会动什么、能不能还原，再动手；做完的会记进「操作记录」。</div>
+<div class="foot glass"><span>远程状态：未连接　｜　第 7 类 · 共 5 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
+</div></div>
+<script src="nav.js"></script>
+<script src="topbar.js"></script></body></html>
