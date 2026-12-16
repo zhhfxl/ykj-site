@@ -127,11 +127,9 @@ body::after {
 .card .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .card .chip { height: 30px; padding: 0 16px; border-radius: 12px; font-size: 14px; display: flex; align-items: center; color: #27505B;
   background: rgba(255,255,255,.92); border: 1px solid rgba(11,72,79,.09); box-shadow: 0 6px 14px rgba(9,66,74,.09), inset 0 1px 0 #fff; }
-.card .open { margin-top: 16px; height: 34px; padding: 0 24px; border-radius: 12px; font-size: 14px; display: inline-flex; align-items: center;
-  color: #0F756C; font-weight: 700; background: rgba(255,255,255,.95); border: 1px solid rgba(45,190,175,.55);
-  box-shadow: 0 9px 18px rgba(9,120,130,.14), inset 0 1px 0 #fff; }
-/* 灰显示例 */
-.grayrow { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.card .open { margin-top: 16px; height: 30px; padding: 0 14px; border-radius: 10px; font-size: 13px; display: inline-flex; align-items: center;
+  color: #6B8792; font-weight: 600; letter-spacing: .3px; background: rgba(238,245,246,.92); border: 1px dashed rgba(11,72,79,.22);
+  box-shadow: none; }
 .grayrow .txt { font-size: 14px; color: #4F6E77; line-height: 1.7; max-width: 460px; }
 .graycard { flex: none; width: 300px; border-radius: 16px; padding: 16px 16px; display: flex; align-items: center;
   border: 1px dashed rgba(11,72,79,.22); background: rgba(255,255,255,.46); }
@@ -160,10 +158,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   text-shadow:0 3px 12px rgba(8,60,72,.22)}
 .tb-pill{position:absolute;right:48px;top:50%;transform:translateY(-50%);
   height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:16px;
-  color:#8A5A14;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
+  color:#496A74;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
 .mhead .live{display:none}
 
-</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">远程未连接</span></div><div class="shell">
+/* 演示态：不可点的按钮统一灰化，避免看着像能按 */
+.demo-off{background:linear-gradient(120deg,#C6D7DB 0%,#B0C7CE 100%)!important;box-shadow:0 8px 18px rgba(9,66,74,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;cursor:default!important}</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">演示模式 · 未接入远程</span></div><div class="shell">
 <div class="side"><div class="nav">
 <div class="it on"><span class="no">01</span>电脑清理</div>
 <div class="it"><span class="no">02</span>优化加速</div>
@@ -177,12 +176,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="it"><span class="no">10</span>系统重装</div>
 <div class="it"><span class="no">11</span>游戏优化</div>
 <div class="it"><span class="no">12</span>操作记录</div>
-</div><div class="state"><div class="r1"><i></i>远程未连接</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
+</div><div class="state"><div class="r1"><i></i>演示模式</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
 <div class="main">
 <div class="mhead"><h1>功能总览</h1><span class="meta">十二类 · 52 项 · 上次处置 12-13</span><div class="grp"><span class="live"><i></i>未连接</span><span class="btn-soft">记录查看</span></div></div>
 <div class="link-card glass"><span class="cap">上次处置 <b>12-13</b></span><div class="tunnel">
 <div class="node"><div class="t"><i></i>本机</div><div class="h"><div class="ic"><svg fill="#1B9E96" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z"/></svg></div><b>这台电脑</b><em>Windows 11</em></div><div class="d">i5-14600KF · 32 GB · C 剩 41.4 GB</div></div>
-<div class="tube"><div class="dash"></div><span class="btn-main">连接远程协助</span><div class="hint">点了之后由客户机自己发起，全程远程</div></div>
+<div class="tube"><div class="dash"></div><span class="btn-main demo-off">连接远程协助 · 演示</span><div class="hint">演示界面：实际连接由客户端程序在本机发起</div></div>
 <div class="node off"><div class="t"><i style="background:#C4D3D7"></i>客户机</div><div class="h"><div class="ic"><svg fill="#A2BAC1" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M256 64l128 0 0 64-128 0 0-64zM240 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l48 0 0 32L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 256 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-256 0 0-32 48 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48L240 0zM96 448l0-64 128 0 0 64L96 448zm320-64l128 0 0 64-128 0 0-64z"/></svg></div><b>未连接</b><em>等待发起</em></div><div class="d">连接后对方才能看到这台机器的状态</div></div>
 </div></div>
 <div class="gauges">
@@ -199,25 +198,25 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <span class="chip">文件粉碎</span>
 <span class="chip">右键菜单管理</span>
 <span class="chip">C 盘瘦身</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3l82.3 0c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2l0 82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.2-12.1-20.9l0-107.2c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4 .5-31.8-7.8zM384 168a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></svg></div><div><div class="no">02</div><h2>优化加速</h2></div></div>
 <div class="sub">开机慢、后台程序多</div><div class="chips">
 <span class="chip">开机加速（启动项管理）</span>
 <span class="chip">系统服务优化</span>
 <span class="chip">后台常驻清理</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st on">上次处置 12-08</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M78.6 5C69.1-2.4 55.6-1.5 47 7L7 47c-8.5 8.5-9.4 22-2.1 31.6l80 104c4.5 5.9 11.6 9.4 19 9.4l54.1 0 109 109c-14.7 29-10 65.4 14.3 89.6l112 112c12.5 12.5 32.8 12.5 45.3 0l64-64c12.5-12.5 12.5-32.8 0-45.3l-112-112c-24.2-24.2-60.6-29-89.6-14.3l-109-109 0-54.1c0-7.5-3.5-14.5-9.4-19L78.6 5zM19.9 396.1C7.2 408.8 0 426.1 0 444.1C0 481.6 30.4 512 67.9 512c18 0 35.3-7.2 48-19.9L233.7 374.3c-7.8-20.9-9-43.6-3.6-65.1l-61.7-61.7L19.9 396.1zM512 144c0-10.5-1.1-20.7-3.2-30.5c-2.4-11.2-16.1-14.1-24.2-6l-63.9 63.9c-3 3-7.1 4.7-11.3 4.7L352 176c-8.8 0-16-7.2-16-16l0-57.4c0-4.2 1.7-8.3 4.7-11.3l63.9-63.9c8.1-8.1 5.2-21.8-6-24.2C388.7 1.1 378.5 0 368 0C288.5 0 224 64.5 224 144l0 .8 85.3 85.3c36-9.1 75.8 .5 104 28.7L429 274.5c49-23 83-72.8 83-130.5zM56 432a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"/></svg></div><div><div class="no">03</div><h2>系统修复</h2></div></div>
 <div class="sub">系统出错、漏洞没打、文件损坏</div><div class="chips">
 <span class="chip">系统修复</span>
 <span class="chip">漏洞修复</span>
 <span class="chip">系统文件检查</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7l-90.2-70.7c.2-.4 .4-.9 .6-1.3c5.2-11.5 3.1-25-5.3-34.4l-7.4-8.3C497.3 319.2 480 273.9 480 226.8l0-18.8c0-77.4-55-142-128-156.8L352 32c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 19.2c-42.6 8.6-79 34.2-102 69.3L38.8 5.1zM406.2 416L160 222.1l0 4.8c0 47-17.3 92.4-48.5 127.6l-7.4 8.3c-8.4 9.4-10.4 22.9-5.3 34.4S115.4 416 128 416l278.2 0zm-40.9 77.3c12-12 18.7-28.3 18.7-45.3l-64 0-64 0c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7z"/></svg></div><div><div class="no">04</div><h2>弹窗拦截</h2></div></div>
 <div class="sub">老弹广告、弹游戏、弹推广</div><div class="chips">
 <span class="chip">弹窗溯源</span>
 <span class="chip">关闭弹窗来源</span>
 <span class="chip">推广模块与残留清理</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st on">上次处置 12-13</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M248 0L208 0c-26.5 0-48 21.5-48 48l0 112c0 35.3 28.7 64 64 64l128 0c35.3 0 64-28.7 64-64l0-112c0-26.5-21.5-48-48-48L328 0l0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80zM64 256c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l160 0c35.3 0 64-28.7 64-64l0-128c0-35.3-28.7-64-64-64l-40 0 0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80-40 0zM352 512l160 0c35.3 0 64-28.7 64-64l0-128c0-35.3-28.7-64-64-64l-40 0 0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80-40 0c-15 0-28.8 5.1-39.7 13.8c4.9 10.4 7.7 22 7.7 34.2l0 160c0 12.2-2.8 23.8-7.7 34.2C323.2 506.9 337 512 352 512z"/></svg></div><div><div class="no">05</div><h2>软件优化</h2></div></div>
 <div class="sub">软件打不开、卸不干净、杀软打架</div><div class="chips">
 <span class="chip">软件盘点</span>
@@ -228,14 +227,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <span class="chip">杀软卸载与残留</span>
 <span class="chip">隔离区与信任区</span>
 <span class="chip">误杀善后</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z"/></svg></div><div><div class="no">06</div><h2>硬件检测</h2></div></div>
 <div class="sub">什么配置、温度高不高、硬盘还能用多久</div><div class="chips">
 <span class="chip">配置查看</span>
 <span class="chip">温度监控</span>
 <span class="chip">硬盘健康</span>
 <span class="chip">内存与电池</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M96 0C78.3 0 64 14.3 64 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 32c0 77.4 55 142 128 156.8l0 67.2c0 17.7 14.3 32 32 32s32-14.3 32-32l0-67.2C297 398 352 333.4 352 256l0-32c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 160z"/></svg></div><div><div class="no">07</div><h2>驱动管理</h2></div></div>
 <div class="sub">没声音、花屏、设备打感叹号</div><div class="chips">
 <span class="chip">驱动检测</span>
@@ -243,7 +242,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <span class="chip">驱动还原</span>
 <span class="chip">驱动清理</span>
 <span class="chip">驱动更新</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st on">上次处置 12-05</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M256 64l128 0 0 64-128 0 0-64zM240 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l48 0 0 32L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 256 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-256 0 0-32 48 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48L240 0zM96 448l0-64 128 0 0 64L96 448zm320-64l128 0 0 64-128 0 0-64z"/></svg></div><div><div class="no">08</div><h2>网络修复</h2></div></div>
 <div class="sub">上不了网、网慢、某些网站打不开</div><div class="chips">
 <span class="chip">网络检测（六层）</span>
@@ -251,14 +250,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <span class="chip">改回自动获取</span>
 <span class="chip">换回正常 DNS</span>
 <span class="chip">清代理与 HOSTS</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l32 0L96 32 64 32zm64 0l0 448 320 0 0-448L128 32zM512 480c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64l-32 0 0 448 32 0zM256 176c0-8.8 7.2-16 16-16l32 0c8.8 0 16 7.2 16 16l0 48 48 0c8.8 0 16 7.2 16 16l0 32c0 8.8-7.2 16-16 16l-48 0 0 48c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-48-48 0c-8.8 0-16-7.2-16-16l0-32c0-8.8 7.2-16 16-16l48 0 0-48z"/></svg></div><div><div class="no">09</div><h2>数据恢复</h2></div></div>
 <div class="sub">文件删了、盘坏了、要导出来</div><div class="chips">
 <span class="chip">文件恢复</span>
 <span class="chip">数据抢救</span>
 <span class="chip">指定目录导出</span>
 <span class="chip">备份核对</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 32a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm-96-32a96 96 0 1 0 192 0 96 96 0 1 0 -192 0zM96 240c0-35 17.5-71.1 45.2-98.8S205 96 240 96c8.8 0 16-7.2 16-16s-7.2-16-16-16c-45.4 0-89.2 22.3-121.5 54.5S64 194.6 64 240c0 8.8 7.2 16 16 16s16-7.2 16-16z"/></svg></div><div><div class="no">10</div><h2>系统重装</h2></div></div>
 <div class="sub">开不了机、要重装、要换系统</div><div class="chips">
 <span class="chip">备份还原</span>
@@ -266,22 +265,22 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <span class="chip">系统迁移</span>
 <span class="chip">引导修复</span>
 <span class="chip">磁盘分区（按需）</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st">未使用</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M192 64C86 64 0 150 0 256S86 448 192 448l256 0c106 0 192-86 192-192s-86-192-192-192L192 64zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24l0 32 32 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-32 0 0 32c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-32-32 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l32 0 0-32z"/></svg></div><div><div class="no">11</div><h2>游戏优化</h2></div></div>
 <div class="sub">老游戏卡、画面发暗不鲜艳</div><div class="chips">
 <span class="chip">游戏优化器</span>
 <span class="chip">色彩优化</span>
 <span class="chip">性能监视面板</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 <div class="card glass"><div class="st on">上次处置 12-13</div><div class="hd"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M40 48C26.7 48 16 58.7 16 72l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24L40 48zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L192 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zM16 232l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0z"/></svg></div><div><div class="no">12</div><h2>操作记录</h2></div></div>
 <div class="sub">这台机器做过什么、能不能恢复</div><div class="chips">
 <span class="chip">记录查看</span>
 <span class="chip">可恢复项</span>
 <span class="chip">留证查看</span>
-</div><span class="open">打开</span></div>
+</div><span class="open">查看说明</span></div>
 </div>
 <div class="grayrow"><div class="txt">说明：没做好的卡片灰显写「未开放」，点了不报错，只提示原因；下面这块就是灰显样式。</div><div class="graycard"><div class="ib"><svg fill="#A9BEC4" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M512 256c0 .9 0 1.8 0 2.7c-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48c0 3.4 .4 6.7 1 9.9c2.1 10.2 6.5 20 10.8 29.9c6.1 13.8 12.1 27.5 12.1 42c0 31.8-21.6 60.7-53.4 62c-3.5 .1-7 .2-10.6 .2C114.6 512 0 397.4 0 256S114.6 0 256 0S512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></svg></div><b>某张卡片</b><span class="tag">未开放</span></div></div>
-<div class="foot glass"><span>远程状态：未连接　｜　十二类 52 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 浅色青绿 · 电脑端</span></div>
+<div class="foot glass"><span>演示站 · 未接入远程连接　｜　十二类 52 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 浅色青绿 · 电脑端</span></div>
 <div class="author" style="padding:14px 0 28px;text-align:center;font-size:13px;line-height:1.7;color:#5E7378"><span style="font-weight:700;color:#0F756C">云科网络科技</span><span style="opacity:.45;margin:0 10px">｜</span><span>zhhfxl@qq.com</span></div>
 </div></div>
 <script src="nav.js"></script>

@@ -82,11 +82,9 @@ body::after {
   background: linear-gradient(158deg, rgba(255,255,255,.88), rgba(230,249,247,.68)) !important; }
 .item .no { width: 34px; font-size: 14px; font-family: Consolas, monospace; color: #0B8478; letter-spacing: 1px; flex: none; }
 .item b { font-size: 18px; color: #0A3642; letter-spacing: .5px; font-weight: 700; }
-.item .go { margin-left: auto; height: 34px; padding: 0 16px; border-radius: 16px; font-size: 14px; display: inline-flex; align-items: center;
-  color: #0F756C; font-weight: 700; background: rgba(255,255,255,.95); border: 1px solid rgba(45,190,175,.55);
-  box-shadow: 0 9px 18px rgba(9,120,130,.14), inset 0 1px 0 #fff; }
-.tip { margin-top: 16px; border-radius: 16px; padding: 16px 16px; font-size: 14px; color: #4F727C; line-height: 1.8;
-  background: rgba(255,255,255,.62); border: 1px solid rgba(69,214,191,.28); }
+.item .go { margin-left: auto; height: 30px; padding: 0 14px; border-radius: 10px; font-size: 13px; display: inline-flex; align-items: center;
+  color: #6B8792; font-weight: 600; background: rgba(238,245,246,.92); border: 1px dashed rgba(11,72,79,.22);
+  box-shadow: none; }
 .tip b { color: #0F756C; }
 .foot { margin-top: 16px; height: 52px; border-radius: 16px; display: flex; align-items: center; padding: 0 24px;
   font-size: 14px; color: #46656E; letter-spacing: .3px; }
@@ -135,10 +133,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   text-shadow:0 3px 12px rgba(8,60,72,.22)}
 .tb-pill{position:absolute;right:48px;top:50%;transform:translateY(-50%);
   height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:16px;
-  color:#8A5A14;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
+  color:#496A74;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
 .mhead .live{display:none}
 
-</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">远程未连接</span></div><div class="shell">
+/* 演示态：不可点的按钮统一灰化，避免看着像能按 */
+.demo-off{background:linear-gradient(120deg,#C6D7DB 0%,#B0C7CE 100%)!important;box-shadow:0 8px 18px rgba(9,66,74,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;cursor:default!important}</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">演示模式 · 未接入远程</span></div><div class="shell">
 <div class="side"><div class="nav">
 <div class="it"><span class="no">01</span>电脑清理</div>
 <div class="it"><span class="no">02</span>优化加速</div>
@@ -152,12 +151,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="it"><span class="no">10</span>系统重装</div>
 <div class="it"><span class="no">11</span>游戏优化</div>
 <div class="it on"><span class="no">12</span>操作记录</div>
-</div><div class="state"><div class="r1"><i></i>远程未连接</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
+</div><div class="state"><div class="r1"><i></i>演示模式</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
 <div class="main"><div class="crumb">功能总览<span class="sp">›</span><b>操作记录</b></div>
 <div class="phead"><div class="ib"><svg fill="#12897F" width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M40 48C26.7 48 16 58.7 16 72l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24L40 48zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L192 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zM16 232l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0z"/></svg></div><div><h1>操作记录</h1><p>这台机器做过什么、能不能恢复</p></div><div class="grp"><span class="pill">未产生记录</span><span class="btn-soft">返回总览</span></div></div>
 <div class="empty glass"><div class="ic"><svg fill="#12A396" width="42" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M40 48C26.7 48 16 58.7 16 72l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24L40 48zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L192 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-288 0zM16 232l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24l0 48c0 13.3 10.7 24 24 24l48 0c13.3 0 24-10.7 24-24l0-48c0-13.3-10.7-24-24-24l-48 0z"/></svg></div><h3>这台机器还没有操作记录</h3><p>第一次执行功能之后，这里按时间倒序列出每一件事：动了什么、动了多久、能不能还原。</p><div class="btns"><span class="btn-main">去选功能</span><span class="btn-soft">刷新</span></div></div>
-<div class="tip">记录只写本机，不上传；<b>能还原的项会带还原入口</b>，不能还原的会写明原因。</div>
-<div class="foot glass"><span>远程状态：未连接　｜　第 12 类 · 共 3 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
+<div class="tip"><b>演示页</b>：展示功能结构，实际动作由客户端程序在本机执行。<br>记录只写本机，不上传；<b>能还原的项会带还原入口</b>，不能还原的会写明原因。</div>
+<div class="foot glass"><span>演示站 · 未接入远程连接　｜　第 12 类 · 共 3 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
 </div></div>
 <script src="nav.js"></script>
 <script src="topbar.js"></script></body></html>

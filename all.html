@@ -127,11 +127,9 @@ body::after {
 .card .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .card .chip { height: 30px; padding: 0 16px; border-radius: 12px; font-size: 14px; display: flex; align-items: center; color: #27505B;
   background: rgba(255,255,255,.92); border: 1px solid rgba(11,72,79,.09); box-shadow: 0 6px 14px rgba(9,66,74,.09), inset 0 1px 0 #fff; }
-.card .open { margin-top: 16px; height: 34px; padding: 0 24px; border-radius: 12px; font-size: 14px; display: inline-flex; align-items: center;
-  color: #0F756C; font-weight: 700; background: rgba(255,255,255,.95); border: 1px solid rgba(45,190,175,.55);
-  box-shadow: 0 9px 18px rgba(9,120,130,.14), inset 0 1px 0 #fff; }
-/* 灰显示例 */
-.grayrow { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.card .open { margin-top: 16px; height: 30px; padding: 0 14px; border-radius: 10px; font-size: 13px; display: inline-flex; align-items: center;
+  color: #6B8792; font-weight: 600; letter-spacing: .3px; background: rgba(238,245,246,.92); border: 1px dashed rgba(11,72,79,.22);
+  box-shadow: none; }
 .grayrow .txt { font-size: 14px; color: #4F6E77; line-height: 1.7; max-width: 460px; }
 .graycard { flex: none; width: 300px; border-radius: 16px; padding: 16px 16px; display: flex; align-items: center;
   border: 1px dashed rgba(11,72,79,.22); background: rgba(255,255,255,.46); }
@@ -178,10 +176,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   text-shadow:0 3px 12px rgba(8,60,72,.22)}
 .tb-pill{position:absolute;right:48px;top:50%;transform:translateY(-50%);
   height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:16px;
-  color:#8A5A14;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
+  color:#496A74;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
 .mhead .live{display:none}
 
-</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">远程未连接</span></div><div class="shell">
+/* 演示态：不可点的按钮统一灰化，避免看着像能按 */
+.demo-off{background:linear-gradient(120deg,#C6D7DB 0%,#B0C7CE 100%)!important;box-shadow:0 8px 18px rgba(9,66,74,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;cursor:default!important}</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">演示模式 · 未接入远程</span></div><div class="shell">
 <div class="side"><div class="nav">
 <div class="it"><span class="no">01</span>电脑清理</div>
 <div class="it"><span class="no">02</span>优化加速</div>
@@ -195,7 +194,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="it"><span class="no">10</span>系统重装</div>
 <div class="it"><span class="no">11</span>游戏优化</div>
 <div class="it"><span class="no">12</span>操作记录</div>
-</div><div class="state"><div class="r1"><i></i>远程未连接</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
+</div><div class="state"><div class="r1"><i></i>演示模式</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
 <div class="main">
 <div class="mhead"><h1>全部功能</h1><span class="meta">十二类 52 项 · 每项一个入口，点开才知道会动什么、能还原什么</span><div class="grp"><span class="btn-soft">返回主界面</span></div></div>
 <div class="catalog">

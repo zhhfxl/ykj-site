@@ -82,11 +82,9 @@ body::after {
   background: linear-gradient(158deg, rgba(255,255,255,.88), rgba(230,249,247,.68)) !important; }
 .item .no { width: 34px; font-size: 14px; font-family: Consolas, monospace; color: #0B8478; letter-spacing: 1px; flex: none; }
 .item b { font-size: 18px; color: #0A3642; letter-spacing: .5px; font-weight: 700; }
-.item .go { margin-left: auto; height: 34px; padding: 0 16px; border-radius: 16px; font-size: 14px; display: inline-flex; align-items: center;
-  color: #0F756C; font-weight: 700; background: rgba(255,255,255,.95); border: 1px solid rgba(45,190,175,.55);
-  box-shadow: 0 9px 18px rgba(9,120,130,.14), inset 0 1px 0 #fff; }
-.tip { margin-top: 16px; border-radius: 16px; padding: 16px 16px; font-size: 14px; color: #4F727C; line-height: 1.8;
-  background: rgba(255,255,255,.62); border: 1px solid rgba(69,214,191,.28); }
+.item .go { margin-left: auto; height: 30px; padding: 0 14px; border-radius: 10px; font-size: 13px; display: inline-flex; align-items: center;
+  color: #6B8792; font-weight: 600; background: rgba(238,245,246,.92); border: 1px dashed rgba(11,72,79,.22);
+  box-shadow: none; }
 .tip b { color: #0F756C; }
 .foot { margin-top: 16px; height: 52px; border-radius: 16px; display: flex; align-items: center; padding: 0 24px;
   font-size: 14px; color: #46656E; letter-spacing: .3px; }
@@ -135,10 +133,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   text-shadow:0 3px 12px rgba(8,60,72,.22)}
 .tb-pill{position:absolute;right:48px;top:50%;transform:translateY(-50%);
   height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:16px;
-  color:#8A5A14;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
+  color:#496A74;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
 .mhead .live{display:none}
 
-</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">远程未连接</span></div><div class="shell">
+/* 演示态：不可点的按钮统一灰化，避免看着像能按 */
+.demo-off{background:linear-gradient(120deg,#C6D7DB 0%,#B0C7CE 100%)!important;box-shadow:0 8px 18px rgba(9,66,74,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;cursor:default!important}</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">演示模式 · 未接入远程</span></div><div class="shell">
 <div class="side"><div class="nav">
 <div class="it"><span class="no">01</span>电脑清理</div>
 <div class="it on"><span class="no">02</span>优化加速</div>
@@ -152,17 +151,17 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="it"><span class="no">10</span>系统重装</div>
 <div class="it"><span class="no">11</span>游戏优化</div>
 <div class="it"><span class="no">12</span>操作记录</div>
-</div><div class="state"><div class="r1"><i></i>远程未连接</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
+</div><div class="state"><div class="r1"><i></i>演示模式</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
 <div class="main">
 <div class="crumb">功能总览<span class="sp">›</span><b>优化加速</b></div>
 <div class="phead"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3l82.3 0c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2l0 82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.2-12.1-20.9l0-107.2c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4 .5-31.8-7.8zM384 168a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></svg></div><div><h1>优化加速</h1><p>开机慢、后台程序多</p></div><div class="grp"><span class="pill">未使用</span><span class="btn-soft">返回总览</span></div></div>
 <div class="items">
-<div class="item glass"><span class="no">2.1</span><b>开机加速（启动项管理）</b><span class="go">执行</span></div>
-<div class="item glass"><span class="no">2.2</span><b>系统服务优化</b><span class="go">执行</span></div>
-<div class="item glass"><span class="no">2.3</span><b>后台常驻清理</b><span class="go">执行</span></div>
+<div class="item glass"><span class="no">2.1</span><b>开机加速（启动项管理）</b><span class="go">查看</span></div>
+<div class="item glass"><span class="no">2.2</span><b>系统服务优化</b><span class="go">查看</span></div>
+<div class="item glass"><span class="no">2.3</span><b>后台常驻清理</b><span class="go">查看</span></div>
 </div>
-<div class="tip">这一页只放「优化加速」下的 3 项，一项一个入口。<b>点「执行」先进确认页</b>，看清楚会动什么、能不能还原，再动手；做完的会记进「操作记录」。</div>
-<div class="foot glass"><span>远程状态：未连接　｜　第 2 类 · 共 3 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
+<div class="tip"><b>演示页</b>：展示功能结构，实际动作由客户端程序在本机执行。<br>这一页只放「优化加速」下的 3 项，一项一个入口。<b>点开能看到它会动什么、能不能还原</b>，再动手；做完的会记进「操作记录」。</div>
+<div class="foot glass"><span>演示站 · 未接入远程连接　｜　第 2 类 · 共 3 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
 </div></div>
 <script src="nav.js"></script>
 <script src="topbar.js"></script></body></html>

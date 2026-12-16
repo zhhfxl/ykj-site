@@ -82,11 +82,9 @@ body::after {
   background: linear-gradient(158deg, rgba(255,255,255,.88), rgba(230,249,247,.68)) !important; }
 .item .no { width: 34px; font-size: 14px; font-family: Consolas, monospace; color: #0B8478; letter-spacing: 1px; flex: none; }
 .item b { font-size: 18px; color: #0A3642; letter-spacing: .5px; font-weight: 700; }
-.item .go { margin-left: auto; height: 34px; padding: 0 16px; border-radius: 16px; font-size: 14px; display: inline-flex; align-items: center;
-  color: #0F756C; font-weight: 700; background: rgba(255,255,255,.95); border: 1px solid rgba(45,190,175,.55);
-  box-shadow: 0 9px 18px rgba(9,120,130,.14), inset 0 1px 0 #fff; }
-.tip { margin-top: 16px; border-radius: 16px; padding: 16px 16px; font-size: 14px; color: #4F727C; line-height: 1.8;
-  background: rgba(255,255,255,.62); border: 1px solid rgba(69,214,191,.28); }
+.item .go { margin-left: auto; height: 30px; padding: 0 14px; border-radius: 10px; font-size: 13px; display: inline-flex; align-items: center;
+  color: #6B8792; font-weight: 600; background: rgba(238,245,246,.92); border: 1px dashed rgba(11,72,79,.22);
+  box-shadow: none; }
 .tip b { color: #0F756C; }
 .foot { margin-top: 16px; height: 52px; border-radius: 16px; display: flex; align-items: center; padding: 0 24px;
   font-size: 14px; color: #46656E; letter-spacing: .3px; }
@@ -135,10 +133,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   text-shadow:0 3px 12px rgba(8,60,72,.22)}
 .tb-pill{position:absolute;right:48px;top:50%;transform:translateY(-50%);
   height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:16px;
-  color:#8A5A14;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
+  color:#496A74;background:rgba(255,255,255,.94);box-shadow:0 8px 18px rgba(9,66,74,.16);white-space:nowrap}
 .mhead .live{display:none}
 
-</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">远程未连接</span></div><div class="shell">
+/* 演示态：不可点的按钮统一灰化，避免看着像能按 */
+.demo-off{background:linear-gradient(120deg,#C6D7DB 0%,#B0C7CE 100%)!important;box-shadow:0 8px 18px rgba(9,66,74,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;cursor:default!important}</style></head><body><div class="topbar"><div class="tb-logo"><img src="logo.png"></div><div class="tb-c">专业电脑急救方案提供商</div><span class="tb-pill">演示模式 · 未接入远程</span></div><div class="shell">
 <div class="side"><div class="nav">
 <div class="it"><span class="no">01</span>电脑清理</div>
 <div class="it"><span class="no">02</span>优化加速</div>
@@ -152,19 +151,19 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div class="it"><span class="no">10</span>系统重装</div>
 <div class="it"><span class="no">11</span>游戏优化</div>
 <div class="it"><span class="no">12</span>操作记录</div>
-</div><div class="state"><div class="r1"><i></i>远程未连接</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
+</div><div class="state"><div class="r1"><i></i>演示模式</div><div class="r2">客户机自跑 · 无需上门</div></div></div>
 <div class="main">
 <div class="crumb">功能总览<span class="sp">›</span><b>网络修复</b></div>
 <div class="phead"><div class="ib"><svg fill="#1B9E96" width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M256 64l128 0 0 64-128 0 0-64zM240 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l48 0 0 32L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 256 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-256 0 0-32 48 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48L240 0zM96 448l0-64 128 0 0 64L96 448zm320-64l128 0 0 64-128 0 0-64z"/></svg></div><div><h1>网络修复</h1><p>上不了网、网慢、某些网站打不开</p></div><div class="grp"><span class="pill on">上次处置 12-05</span><span class="btn-soft">返回总览</span></div></div>
 <div class="items">
-<div class="item glass"><span class="no">8.1</span><b>网络检测（六层）</b><span class="go">执行</span></div>
-<div class="item glass"><span class="no">8.2</span><b>重置协议栈</b><span class="go">执行</span></div>
-<div class="item glass"><span class="no">8.3</span><b>改回自动获取</b><span class="go">执行</span></div>
-<div class="item glass"><span class="no">8.4</span><b>换回正常 DNS</b><span class="go">执行</span></div>
-<div class="item glass"><span class="no">8.5</span><b>清代理与 HOSTS</b><span class="go">执行</span></div>
+<div class="item glass"><span class="no">8.1</span><b>网络检测（六层）</b><span class="go">查看</span></div>
+<div class="item glass"><span class="no">8.2</span><b>重置协议栈</b><span class="go">查看</span></div>
+<div class="item glass"><span class="no">8.3</span><b>改回自动获取</b><span class="go">查看</span></div>
+<div class="item glass"><span class="no">8.4</span><b>换回正常 DNS</b><span class="go">查看</span></div>
+<div class="item glass"><span class="no">8.5</span><b>清代理与 HOSTS</b><span class="go">查看</span></div>
 </div>
-<div class="tip">这一页只放「网络修复」下的 5 项，一项一个入口。<b>点「执行」先进确认页</b>，看清楚会动什么、能不能还原，再动手；做完的会记进「操作记录」。</div>
-<div class="foot glass"><span>远程状态：未连接　｜　第 8 类 · 共 5 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
+<div class="tip"><b>演示页</b>：展示功能结构，实际动作由客户端程序在本机执行。<br>这一页只放「网络修复」下的 5 项，一项一个入口。<b>点开能看到它会动什么、能不能还原</b>，再动手；做完的会记进「操作记录」。</div>
+<div class="foot glass"><span>演示站 · 未接入远程连接　｜　第 8 类 · 共 5 项　｜　客户机自跑，不安排上门</span><span class="r">v0.10 试用版 · 二级页 · 电脑端</span></div>
 </div></div>
 <script src="nav.js"></script>
 <script src="topbar.js"></script></body></html>
